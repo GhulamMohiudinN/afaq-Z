@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>Happy Anniversary, Bint-e-Zainab 💚</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --teal:        #00ad83;
+    --teal-dark:   #008f6b;
+    --teal-deep:   #006650;
+    --teal-light:  #00d4a0;
+    --teal-pale:   #e0f7f2;
+    --teal-mint:   #b2ede0;
+    --gold:        #c9a84c;
+    --gold-light:  #e8c97a;
+    --cream:       #f4faf8;
+    --dark:        #0d2b24;
+    --mid:         #1a4a3a;
+    --text-body:   #2d6b55;
+    --text-light:  #5a9e87;
+    --white:       #ffffff;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── PROGRESS BAR ── */
+  #progress-bar {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: linear-gradient(90deg, var(--teal), var(--gold-light), var(--teal-light));
+    z-index: 1000;
+    transition: width .1s linear;
+  }
+
+  /* ── PARTICLE CANVAS ── */
+  #particle-canvas {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 1;
+  }
+
+  /* ── MUSIC BUTTON ── */
+  #music-btn {
+    position: fixed; bottom: 1.4rem; right: 1.4rem;
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.9);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid var(--teal);
+    cursor: pointer; z-index: 500;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    box-shadow: 0 4px 24px rgba(0,173,131,.22);
+    transition: transform .3s, box-shadow .3s;
+  }
+  #music-btn:hover { transform: scale(1.12); box-shadow: 0 6px 32px rgba(0,173,131,.38); }
+
+  /* ── INTRO OVERLAY ── */
+  #intro {
+    position: fixed; inset: 0;
+    background: radial-gradient(ellipse at 40% 50%, #003d2d 0%, #001a13 60%, #000e0a 100%);
+    z-index: 9999;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 1.8rem; text-align: center; padding: 2rem;
+    transition: opacity 1s ease, visibility 1s ease;
+  }
+  #intro.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+  #intro-rings { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .i-ring {
+    position: absolute; border-radius: 50%;
+    border: 1px solid rgba(0,173,131,.15);
+    animation: ringPulse 6s ease-in-out infinite;
+  }
+  @keyframes ringPulse {
+    0%,100% { transform: scale(1); opacity: .15; }
+    50%      { transform: scale(1.08); opacity: .35; }
+  }
+
+  #intro-dots { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .i-dot {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--teal);
+    animation: dotFloat 7s ease-in infinite;
+  }
+  @keyframes dotFloat {
+    0%   { transform: translateY(0) scale(1); opacity: .6; }
+    100% { transform: translateY(-110vh) scale(.2); opacity: 0; }
+  }
+
+  #intro-logo {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(.65rem, 2.5vw, .8rem);
+    letter-spacing: .35em;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: -.4rem;
+  }
+  #intro h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 7vw, 3rem);
+    color: var(--white);
+    line-height: 1.25; letter-spacing: .02em;
+    font-weight: 300;
+  }
+  #intro h1 em { font-style: italic; color: var(--teal-light); }
+  #intro p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 4vw, 1.3rem);
+    color: rgba(255,255,255,.55);
+    font-style: italic;
+  }
+  #start-btn {
+    padding: 1rem 3rem;
+    border: 1px solid var(--teal);
+    background: transparent;
+    color: var(--teal-light);
+    font-family: 'DM Sans', sans-serif;
+    font-size: .82rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 60px;
+    position: relative; overflow: hidden;
+    transition: color .4s;
+  }
+  #start-btn::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--teal);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .4s ease; z-index: -1;
+  }
+  #start-btn:hover::before, #start-btn:active::before { transform: scaleX(1); }
+  #start-btn:hover, #start-btn:active { color: var(--white); }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative; min-height: 100svh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 4rem 1.6rem 6rem;
+    overflow: hidden;
+    background: linear-gradient(160deg, #f4faf8 0%, #e0f7f2 40%, #c8f0e6 100%);
+  }
+
+  /* animated mesh bg */
+  .hero-mesh {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse at 20% 80%, rgba(0,173,131,.18) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 20%, rgba(201,168,76,.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 70%, rgba(0,173,131,.09) 0%, transparent 45%);
+    animation: meshMove 12s ease-in-out infinite alternate;
+  }
+  @keyframes meshMove {
+    0%   { opacity: .7; transform: scale(1); }
+    100% { opacity: 1;  transform: scale(1.04); }
+  }
+
+  /* geometric accent lines */
+  .hero-lines {
+    position: absolute; inset: 0; z-index: 0; overflow: hidden;
+  }
+  .hero-lines svg { width: 100%; height: 100%; opacity: .07; }
+
+  #hero-content { position: relative; z-index: 2; max-width: 700px; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: .6rem;
+    font-size: clamp(.62rem, 2.3vw, .75rem);
+    letter-spacing: .3em; text-transform: uppercase;
+    color: var(--teal-dark); margin-bottom: 1.6rem;
+    opacity: 0; animation: fadeUp .9s .4s forwards;
+  }
+  .eyebrow-line { width: 32px; height: 1px; background: var(--teal); }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 9vw, 4.5rem);
+    line-height: 1.15; color: var(--dark);
+    font-weight: 600; letter-spacing: -.01em;
+    margin-bottom: 1.2rem;
+    opacity: 0; animation: fadeUp 1s .7s forwards;
+  }
+  .hero-title em { font-style: italic; color: var(--teal); }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 4vw, 1.4rem);
+    color: var(--text-body); font-style: italic;
+    letter-spacing: .05em;
+    opacity: 0; animation: fadeUp 1s 1s forwards;
+  }
+
+  #typing-wrap {
+    min-height: 2.4rem; margin-top: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.05rem, 4.5vw, 1.5rem);
+    color: var(--teal-dark); font-style: italic;
+    opacity: 0; animation: fadeUp .8s 1.4s forwards;
+  }
+  #cursor { border-right: 2px solid var(--teal); animation: blink .8s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* anniversary badge */
+  .anni-badge {
+    display: inline-flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: rgba(255,255,255,.7);
+    backdrop-filter: blur(8px);
+    margin-bottom: 2rem;
+    opacity: 0; animation: fadeUp .8s .2s forwards;
+    box-shadow: 0 0 30px rgba(201,168,76,.2);
+  }
+  .anni-badge span:first-child {
+    font-family: 'Cinzel', serif;
+    font-size: .6rem; letter-spacing: .15em;
+    color: var(--gold); text-transform: uppercase;
+  }
+  .anni-badge strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; color: var(--dark); line-height: 1;
+    font-weight: 600;
+  }
+  .anni-badge span:last-child {
+    font-size: .55rem; letter-spacing: .12em;
+    color: var(--text-light); text-transform: uppercase;
+  }
+
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    color: var(--text-light); font-size: .68rem; letter-spacing: .18em; text-transform: uppercase;
+    opacity: 0; animation: fadeUp .8s 2.2s forwards; z-index: 2;
+  }
+  .scroll-hint svg { animation: bounce 2s infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+  /* ── SECTION BASE ── */
+  .section {
+    position: relative; z-index: 2;
+    padding: clamp(4rem, 10vw, 7rem) clamp(1.4rem, 6vw, 4rem);
+    max-width: 800px; margin: 0 auto;
+  }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-size: .68rem; letter-spacing: .28em; text-transform: uppercase;
+    color: var(--teal-dark); margin-bottom: 1rem;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity .7s, transform .7s;
+  }
+  .section-label::before { content: ''; width: 20px; height: 1px; background: var(--teal); }
+  .section-label.visible { opacity: 1; transform: translateY(0); }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 6.5vw, 3rem);
+    line-height: 1.2; color: var(--dark);
+    margin-bottom: 2rem; font-weight: 600;
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .8s .1s, transform .8s .1s;
+  }
+  .section-title em { font-style: italic; color: var(--teal); }
+  .section-title.visible { opacity: 1; transform: translateY(0); }
+
+  .para {
+    font-size: clamp(.9rem, 3.2vw, 1.05rem);
+    line-height: 1.9; color: var(--text-body);
+    margin-bottom: 1.4rem; font-weight: 300;
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .8s, transform .8s;
+  }
+  .para.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex; align-items: center; justify-content: center;
+    gap: 1rem; padding: 1.8rem 0;
+    color: var(--teal-mint);
+  }
+  .divider::before, .divider::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--teal-mint), transparent);
+  }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    border-left: 3px solid var(--gold);
+    padding: 1rem 1.6rem;
+    margin: 2rem 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.05rem, 3.8vw, 1.35rem);
+    font-style: italic; color: var(--mid); line-height: 1.65;
+    background: rgba(0,173,131,.04);
+    border-radius: 0 12px 12px 0;
+    opacity: 0; transform: translateX(20px);
+    transition: opacity .8s, transform .8s;
+  }
+  .pull-quote.visible { opacity: 1; transform: translateX(0); }
+
+  /* ── FEELINGS SECTION ── */
+  #feelings {
+    background: linear-gradient(160deg, #f0faf7 0%, #e8f5f0 100%);
+  }
+  .feeling-cards {
+    display: grid; gap: 1.1rem;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    margin-top: 2.2rem;
+  }
+  .f-card {
+    background: rgba(255,255,255,.75);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0,173,131,.2);
+    border-radius: 20px;
+    padding: 1.8rem 1.5rem;
+    text-align: center;
+    opacity: 0; transform: translateY(30px) scale(.97);
+    transition: opacity .7s, transform .7s, box-shadow .3s;
+    position: relative; overflow: hidden;
+  }
+  .f-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--gold-light));
+  }
+  .f-card.visible { opacity: 1; transform: translateY(0) scale(1); }
+  .f-card:hover { box-shadow: 0 10px 36px rgba(0,173,131,.18); transform: translateY(-5px) scale(1.01); }
+  .f-card-icon { font-size: 2.2rem; margin-bottom: .9rem; display: block; }
+  .f-card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 3.5vw, 1.15rem);
+    font-style: italic; color: var(--text-body); line-height: 1.6;
+  }
+
+  /* ── TIMELINE ── */
+  #journey { background: linear-gradient(160deg, #fff 0%, #f0faf7 100%); }
+  .timeline { position: relative; margin-top: 2.2rem; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: .5rem; top: 0; bottom: 0;
+    width: 1px; background: linear-gradient(180deg, var(--teal), var(--gold-light), var(--teal));
+  }
+  .t-item {
+    position: relative; margin-bottom: 2rem;
+    opacity: 0; transform: translateX(-24px);
+    transition: opacity .7s, transform .7s;
+  }
+  .t-item.visible { opacity: 1; transform: translateX(0); }
+  .t-dot {
+    position: absolute; left: -1.9rem; top: .3rem;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 3px rgba(0,173,131,.2);
+  }
+  .t-label {
+    font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--teal-dark); margin-bottom: .3rem;
+  }
+  .t-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 3.8vw, 1.2rem);
+    font-style: italic; color: var(--mid); line-height: 1.6;
+  }
+
+  /* ── PROMISES ── */
+  #promises { background: linear-gradient(160deg, #f4faf8 0%, #eaf6f1 100%); }
+  .promise-list { list-style: none; display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+  .promise-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    opacity: 0; transform: translateX(-24px);
+    transition: opacity .7s, transform .7s;
+    padding: 1.3rem 1.5rem;
+    background: rgba(255,255,255,.7);
+    backdrop-filter: blur(8px);
+    border-radius: 16px;
+    border-left: 3px solid var(--teal);
+    box-shadow: 0 2px 16px rgba(0,173,131,.07);
+  }
+  .promise-item.visible { opacity: 1; transform: translateX(0); }
+  .promise-item:hover { box-shadow: 0 6px 28px rgba(0,173,131,.14); }
+  .promise-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: .1rem; }
+  .promise-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 3.8vw, 1.18rem);
+    font-style: italic; color: var(--text-body); line-height: 1.65;
+  }
+
+  /* ── FINALE ── */
+  #finale {
+    min-height: 100svh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 4rem 1.6rem;
+    background:
+      radial-gradient(ellipse at 30% 40%, rgba(0,173,131,.28) 0%, transparent 55%),
+      radial-gradient(ellipse at 75% 65%, rgba(201,168,76,.15) 0%, transparent 50%),
+      linear-gradient(180deg, #e0f7f2 0%, #f4faf8 100%);
+    position: relative; overflow: hidden;
+  }
+  #finale::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2300ad83' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  #finale-content { position: relative; z-index: 2; }
+  .finale-icon {
+    font-size: clamp(2.5rem, 9vw, 4rem);
+    display: block; margin-bottom: 1.4rem;
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+  @keyframes heartbeat {
+    0%,100%{ transform: scale(1); }
+    14%    { transform: scale(1.18); }
+    28%    { transform: scale(1); }
+    42%    { transform: scale(1.12); }
+    70%    { transform: scale(1); }
+  }
+  .finale-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.6rem, 11vw, 5.5rem);
+    line-height: 1.12; color: var(--dark);
+    font-weight: 600; letter-spacing: -.01em;
+    opacity: 0; transform: scale(.92);
+    transition: opacity 1.2s, transform 1.2s;
+  }
+  .finale-main em { font-style: italic; color: var(--teal); }
+  .finale-main.visible { opacity: 1; transform: scale(1); }
+  .finale-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 4.5vw, 1.6rem);
+    color: var(--text-body); font-style: italic;
+    margin-top: 1.4rem; line-height: 1.55;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity .9s .5s, transform .9s .5s;
+  }
+  .finale-sub.visible { opacity: 1; transform: translateY(0); }
+  .finale-byline {
+    margin-top: 1.8rem;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(.68rem, 2.5vw, .85rem);
+    letter-spacing: .25em; text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0; transform: translateY(12px);
+    transition: opacity .9s .8s, transform .9s .8s;
+  }
+  .finale-byline.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── FLOATING HEARTS ── */
+  .float-heart {
+    position: fixed; pointer-events: none;
+    font-size: 1rem; z-index: 3;
+    animation: floatUp 4.5s ease-in forwards;
+  }
+  @keyframes floatUp {
+    0%   { opacity: .85; transform: translateY(0) scale(1) rotate(-10deg); }
+    100% { opacity: 0;   transform: translateY(-80vh) scale(.4) rotate(25deg); }
+  }
+
+  /* ── KEYFRAMES ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 480px) {
+    .feeling-cards { grid-template-columns: 1fr 1fr; }
+    .anni-badge { width: 78px; height: 78px; }
+  }
+  @media (max-width: 340px) {
+    .feeling-cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div id="progress-bar"></div>
+
+<!-- Particle canvas -->
+<canvas id="particle-canvas"></canvas>
+
+<!-- Music button -->
+<button id="music-btn" title="Toggle music" aria-label="Toggle music">🎵</button>
+
+<!-- ══════════════ INTRO OVERLAY ══════════════ -->
+<div id="intro">
+  <div id="intro-rings"></div>
+  <div id="intro-dots"></div>
+  <span id="intro-logo">✦ A Special Surprise ✦</span>
+  <h1>Something beautiful<br/>awaits you, <em>my love…</em></h1>
+  <p>A moment crafted entirely for you</p>
+  <button id="start-btn">Open With Love</button>
+</div>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero">
+  <div class="hero-mesh"></div>
+  <div class="hero-lines">
+    <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+      <line x1="0" y1="200" x2="400" y2="600" stroke="#00ad83" stroke-width="1"/>
+      <line x1="400" y1="100" x2="0" y2="700" stroke="#c9a84c" stroke-width=".5"/>
+      <circle cx="350" cy="150" r="80" fill="none" stroke="#00ad83" stroke-width=".5"/>
+      <circle cx="50" cy="650" r="60" fill="none" stroke="#c9a84c" stroke-width=".5"/>
+    </svg>
+  </div>
+
+  <div id="hero-content">
+    <div class="anni-badge">
+      <span>Our</span>
+      <strong>💚</strong>
+      <span>Anniversary</span>
+    </div>
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span>
+      A Love Worth Celebrating
+      <span class="eyebrow-line"></span>
+    </div>
+    <h1 class="hero-title">Happy Anniversary,<br/><em>Bint-e-Zainab</em> 💚</h1>
+    <p class="hero-sub">From your forever — Muhammad Afaq</p>
+    <div id="typing-wrap"><span id="typed-text"></span><span id="cursor">|</span></div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══════════════ ANNIVERSARY MESSAGE ══════════════ -->
+<section class="section" id="love-msg">
+  <span class="section-label">From My Heart</span>
+  <h2 class="section-title">To You,<br/><em>My Bint-e-Zainab…</em></h2>
+
+  <p class="para">
+    Today marks another chapter in a story I would choose to write over and over again — the story of us. On this anniversary, I find myself not just looking back at how far we have come, but looking at you with even more wonder than the day it all began. You continue to amaze me, every single day.
+  </p>
+
+  <div class="pull-quote">
+    "Time has a way of testing love. Ours has only grown stronger, deeper, and more beautiful with every season we have shared."
+  </div>
+
+  <p class="para">
+    Bint-e-Zainab, what we have built together is something I hold sacred. Every laugh shared, every difficulty faced side by side, every quiet evening that felt like a whole world — it has all shaped something rare. Something I know I am fortunate to have. Something I never want to take for granted.
+  </p>
+
+  <p class="para">
+    On this day, I want you to know: I would choose you again. In every version of my life, in every chapter yet unwritten — I would find you, and I would choose you. Completely, joyfully, and without a single doubt.
+  </p>
+
+  <p class="para">
+    You are not just the love of my life. You are the reason life feels more meaningful, more full of colour, more worth living beautifully. Thank you for walking this path with me — and for making every step of it feel like home.
+  </p>
+
+  <div class="divider">💚</div>
+</section>
+
+<!-- ══════════════ FEELINGS ══════════════ -->
+<section class="section" id="feelings">
+  <span class="section-label">What You Are To Me</span>
+  <h2 class="section-title">You Are<br/><em>My Everything…</em></h2>
+
+  <div class="feeling-cards">
+    <div class="f-card">
+      <span class="f-card-icon">🌿</span>
+      <p>You are the calm in my chaos — the place I always find my way back to…</p>
+    </div>
+    <div class="f-card">
+      <span class="f-card-icon">✨</span>
+      <p>Every anniversary is a reminder of how lucky I am to call you mine…</p>
+    </div>
+    <div class="f-card">
+      <span class="f-card-icon">🌙</span>
+      <p>In the quiet of night, it is always your name on my lips and heart…</p>
+    </div>
+    <div class="f-card">
+      <span class="f-card-icon">🌊</span>
+      <p>Loving you feels like coming home after a long journey — warm, soft, complete…</p>
+    </div>
+    <div class="f-card">
+      <span class="f-card-icon">🕊️</span>
+      <p>You are my peace, my purpose, and my most treasured blessing…</p>
+    </div>
+    <div class="f-card">
+      <span class="f-card-icon">💫</span>
+      <p>With you, even the ordinary feels extraordinary and full of grace…</p>
+    </div>
+  </div>
+
+  <p class="para" style="margin-top:2.4rem;">
+    Our love is not the kind you read about in stories. It is quieter, realer, and far more precious. It is in the small moments — the shared glances, the gentle reassurances, the way we understand each other without words. That is the kind of love I am most grateful for.
+  </p>
+
+  <div class="divider">✦</div>
+</section>
+
+<!-- ══════════════ OUR JOURNEY ══════════════ -->
+<section class="section" id="journey">
+  <span class="section-label">Our Story</span>
+  <h2 class="section-title">The Journey<br/><em>We Have Walked…</em></h2>
+
+  <div class="timeline">
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-label">The Beginning</div>
+      <div class="t-text">The moment you entered my world, something shifted. I didn't know it then, but my life was quietly becoming richer, fuller, and more alive…</div>
+    </div>
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-label">Growing Together</div>
+      <div class="t-text">We grew — not just as two people in love, but as individuals shaped by each other's trust, patience, and unwavering belief in one another…</div>
+    </div>
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-label">Through Every Storm</div>
+      <div class="t-text">We faced the hard seasons together, and emerged from each one stronger. You never let go, and neither did I. That is what makes us unbreakable…</div>
+    </div>
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-label">Today & Always</div>
+      <div class="t-text">Here we stand, on another anniversary, with more love than we started with and so many beautiful chapters still ahead. This is only the beginning…</div>
+    </div>
+  </div>
+
+  <div class="pull-quote">
+    "Every year with you has been its own kind of beautiful — and I cannot wait for all the years still to come."
+  </div>
+</section>
+
+<!-- ══════════════ GRATITUDE ══════════════ -->
+<section class="section" id="gratitude">
+  <span class="section-label">With Gratitude</span>
+  <h2 class="section-title">Thank You<br/><em>For All That You Are…</em></h2>
+
+  <p class="para">
+    Thank you for your grace, Bint-e-Zainab. For the way you handle everything with a quiet strength that leaves me in awe. For the warmth you bring into every room you enter and every moment we share.
+  </p>
+
+  <p class="para">
+    Thank you for trusting me. For letting me be the one you come to when the weight of things feels heavy. I do not take that trust lightly — it is one of the most sacred things you have ever given me.
+  </p>
+
+  <p class="para">
+    Thank you for growing with me. For embracing every change, for staying through every season, for loving me not despite my imperfections but perhaps even because of them. That is a rare and extraordinary kind of love.
+  </p>
+
+  <div class="pull-quote">
+    "You have made me a better man — not by demanding it, but simply by being who you are. That is the most powerful kind of love."
+  </div>
+
+  <div class="divider">💚</div>
+</section>
+
+<!-- ══════════════ PROMISES ══════════════ -->
+<section class="section" id="promises">
+  <span class="section-label">My Promises</span>
+  <h2 class="section-title">I Promise You,<br/><em>Always & Forever…</em></h2>
+
+  <ul class="promise-list">
+    <li class="promise-item">
+      <span class="promise-icon">💚</span>
+      <span class="promise-text">I promise to love you more deeply with every passing year — not less, not the same, but always more than the day before.</span>
+    </li>
+    <li class="promise-item">
+      <span class="promise-icon">🤝</span>
+      <span class="promise-text">I promise to be your partner in every sense — in joy, in hardship, in the quiet ordinary days that make up a whole life together.</span>
+    </li>
+    <li class="promise-item">
+      <span class="promise-icon">🌱</span>
+      <span class="promise-text">I promise to keep growing — to be the man you deserve, to listen more, to show up fully, and to never stop becoming better for you.</span>
+    </li>
+    <li class="promise-item">
+      <span class="promise-icon">🌙</span>
+      <span class="promise-text">I promise that no matter what this life brings, you will never face it alone. I am here — completely, solidly, and without condition.</span>
+    </li>
+    <li class="promise-item">
+      <span class="promise-icon">✨</span>
+      <span class="promise-text">I promise to celebrate you — not just on anniversaries, but in every small moment when your light deserves to be seen and honoured.</span>
+    </li>
+    <li class="promise-item">
+      <span class="promise-icon">🌿</span>
+      <span class="promise-text">I promise that the best of us is still ahead. Every year together is a gift — and I intend to honour every single one with all that I am.</span>
+    </li>
+  </ul>
+</section>
+
+<!-- ══════════════ FINALE ══════════════ -->
+<section id="finale">
+  <div id="finale-content">
+    <span class="finale-icon">💚</span>
+    <h2 class="finale-main">I Love You,<br/><em>Bint-e-Zainab</em></h2>
+    <p class="finale-sub">
+      "With you, every year is a gift.<br/>Every moment, a memory I treasure."
+    </p>
+    <p class="finale-byline">Forever Yours — Muhammad Afaq ✦</p>
+  </div>
+</section>
+
+<!-- Audio -->
+<audio id="bg-music" loop preload="none" src="song.mp3"></audio>
+
+<script>
+/* ─── INTRO ─── */
+(function () {
+  const intro = document.getElementById('intro');
+  const rings = document.getElementById('intro-rings');
+  const dots  = document.getElementById('intro-dots');
+  const btn   = document.getElementById('start-btn');
+
+  // decorative rings
+  [[300,300,'50%','50%',0],[200,200,'20%','70%',1.5],[150,150,'75%','25%',3]].forEach(([w,h,t,l,d])=>{
+    const r = document.createElement('div');
+    r.className = 'i-ring';
+    Object.assign(r.style, {width:w+'px',height:h+'px',top:t,left:l,
+      transform:'translate(-50%,-50%)', animationDelay:d+'s'});
+    rings.appendChild(r);
+  });
+
+  // floating dots
+  for (let i = 0; i < 22; i++) {
+    const d = document.createElement('div');
+    d.className = 'i-dot';
+    const s = 4 + Math.random() * 8;
+    Object.assign(d.style, {
+      width: s+'px', height: s+'px', opacity: .5 + Math.random()*.4,
+      left: Math.random()*100+'%', bottom: '-20px',
+      animationDelay: Math.random()*6+'s',
+      animationDuration: 5+Math.random()*5+'s'
+    });
+    dots.appendChild(d);
+  }
+
+  btn.addEventListener('click', () => {
+    intro.classList.add('hidden');
+    startTyping();
+  });
+})();
+
+/* ─── TYPING ─── */
+function startTyping() {
+  const lines = [
+    "You are the reason I believe in forever…",
+    "Every year with you is my favourite year…",
+    "Happy Anniversary, my love 💚",
+  ];
+  let li = 0, ci = 0, deleting = false;
+  const el = document.getElementById('typed-text');
+  function tick() {
+    const line = lines[li];
+    if (!deleting) {
+      el.textContent = line.slice(0, ++ci);
+      if (ci === line.length) { deleting = true; setTimeout(tick, 2400); return; }
+    } else {
+      el.textContent = line.slice(0, --ci);
+      if (ci === 0) { deleting = false; li = (li+1) % lines.length; }
+    }
+    setTimeout(tick, deleting ? 36 : 65);
+  }
+  tick();
+}
+
+/* ─── PARTICLES ─── */
+(function () {
+  const canvas = document.getElementById('particle-canvas');
+  const ctx    = canvas.getContext('2d');
+  let W, H;
+  const COLORS = ['#00ad83','#00d4a0','#c9a84c','#b2ede0','#e8c97a','#5abf9e'];
+
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  window.addEventListener('resize', resize); resize();
+
+  class P {
+    constructor() { this.reset(true); }
+    reset(init) {
+      this.x  = Math.random() * W;
+      this.y  = init ? Math.random() * H : H + 10;
+      this.r  = .8 + Math.random() * 2.5;
+      this.c  = COLORS[Math.floor(Math.random() * COLORS.length)];
+      this.vy = -(0.12 + Math.random() * 0.35);
+      this.vx = (Math.random() - .5) * .25;
+      this.a  = .2 + Math.random() * .6;
+      this.da = (Math.random() - .5) * .004;
+    }
+    update() {
+      this.x += this.vx; this.y += this.vy;
+      this.a += this.da;
+      if (this.a <= .1 || this.a >= .9) this.da *= -1;
+      if (this.y < -10) this.reset(false);
+    }
+    draw() {
+      ctx.globalAlpha = Math.max(0, Math.min(1, this.a));
+      ctx.beginPath(); ctx.arc(this.x, this.y, this.r, 0, Math.PI*2);
+      ctx.fillStyle = this.c; ctx.fill();
+    }
+  }
+
+  const particles = Array.from({length: 90}, () => new P());
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => { p.update(); p.draw(); });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* ─── SCROLL ANIMATIONS ─── */
+(function () {
+  const els = document.querySelectorAll(
+    '.section-label,.section-title,.para,.pull-quote,.f-card,.promise-item,.t-item,.finale-main,.finale-sub,.finale-byline'
+  );
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 55);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => io.observe(el));
+})();
+
+/* ─── PROGRESS BAR ─── */
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+  spawnHeart();
+}, { passive: true });
+
+/* ─── SCROLL HEARTS ─── */
+let lastH = 0;
+function spawnHeart() {
+  const now = Date.now();
+  if (now - lastH < 650) return; lastH = now;
+  const h = document.createElement('div');
+  h.className = 'float-heart';
+  h.textContent = ['💚','🌿','✨','💫','🌱'][Math.floor(Math.random()*5)];
+  h.style.left   = (8 + Math.random() * 84) + 'vw';
+  h.style.bottom = '0';
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 4600);
+}
+
+/* ─── MUSIC ─── */
+(function () {
+  const btn   = document.getElementById('music-btn');
+  const audio = document.getElementById('bg-music');
+  let playing = false;
+  btn.addEventListener('click', () => {
+    if (!audio.src) { return; }
+    if (playing) { audio.pause(); btn.textContent = '🎵'; }
+    else         { audio.play();  btn.textContent = '🔇'; }
+    playing = !playing;
+  });
+})();
+</script>
+</body>
+</html>
